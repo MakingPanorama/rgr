@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Навчальна частина факультету | Інформаційний портал</title>
+    
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700&display=swap" rel="stylesheet">
+    
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+    
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <header>
+        <div class="container">
+            <div class="logo-area">
+                <div class="logo-placeholder"></div>
+                <div>
+                    <h1 style="color: gold;">НАЦІОНАЛЬНИЙ УНІВЕРСИТЕТ</h1>
+                    <h2>Полтавська політехніка Юрія Кондратюка</h2>
+                    <small>Факультет комп'ютерних технологій</small>
+                </div>
+            </div>
+            
+            <button class="menu-toggle" id="menuToggle" aria-label="Відкрити меню">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+
+            <div class="menu-overlay" id="menuOverlay"></div>
+            
+            <nav id="navMenu">
+                <button class="menu-close" id="menuClose">&times;</button>
+                <ul>
+                    <li><a href="index.html">Головна</a></li>
+                    <li><a href="about.html">Про сайт</a></li>
+                    <li><a href="gallery.html">Галерея</a></li>
+                    <li><a href="news.html">Новини</a></li>
+                    <li><a href="contacts.html">Контакти</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <main class="container" id="home">
+        
+        <div class="slider-wrapper">
+            <div class="slides">
+                <div class="slide slide1">Ласкаво просимо до інформаційного порталу!</div>
+                <div class="slide slide2">Графік літньої екзаменаційної сесії вже доступний</div>
+                <div class="slide slide3">Прийом документів для оформлення довідок</div>
+            </div>
+            <button class="slider-btn" id="prevBtn">❮</button>
+            <button class="slider-btn" id="nextBtn">❯</button>
+        </div>
+
+        <section class="page-section" id="news">
+            <h2 class="section-title">Головні новини</h2>
+
+            <div class="news-filter-buttons">
+                <button class="filter-btn active" data-filter="all">Всі новини</button>
+                <button class="filter-btn" data-filter="edu">Навчання</button>
+                <button class="filter-btn" data-filter="info">Важливо</button>
+                <button class="filter-btn" data-filter="science">Наука</button>
+                <button class="filter-btn" data-filter="stud">Студлайф</button>
+            </div>
+
+            <div class="news-grid">
+                 <div class="news-card filter-edu">
+                    <div class="news-content">
+                        <div class="news-meta">
+                            <span class="news-date">07.06.2026</span>
+                            <span class="news-tag category-edu">Навчання</span>
+                        </div>
+                        <h3>Затверджено розклад консультацій</h3>
+                        <p>Ознайомтеся з оновленим графіком передзалікових консультацій на дошці оголошень навчальної частини.</p>
+                    </div>
+                </div>
+
+                <div class="news-card filter-edu">
+                    <div class="news-content">
+                        <div class="news-meta">
+                            <span class="news-date">05.06.2026</span>
+                            <span class="news-tag category-edu">Навчання</span>
+                        </div>
+                        <h3>Реєстрація на вибіркові дисципліни</h3>
+                        <p>Студентам 2-3 курсів необхідно обрати предмети на наступний семестр через особистий кабінет до кінця тижня.</p>
+                    </div>
+                </div>
+
+                <div class="news-card filter-info">
+                    <div class="news-content">
+                        <div class="news-meta">
+                            <span class="news-date">01.06.2026</span>
+                            <span class="news-tag category-info">Важливо</span>
+                        </div>
+                        <h3>Графік роботи під час сесії</h3>
+                        <p>Навчальна частина працює у посиленому режимі: з 8:00 до 17:00 без перерви на обід для швидкої видачі відомостей.</p>
+                    </div>
+                </div>
+
+                <div class="news-card filter-info">
+                    <div class="news-content">
+                        <div class="news-meta">
+                            <span class="news-date">28.05.2026</span>
+                            <span class="news-tag category-info">Важливо</span>
+                        </div>
+                        <h3>Замовлення довідок про навчання</h3>
+                        <p>Тепер подати заявку на отримання довідки про навчання (для ТЦК або соцслужб) можна дистанційно.</p>
+                    </div>
+                </div>
+
+                <div class="news-card filter-edu">
+                    <div class="news-content">
+                        <div class="news-meta">
+                            <span class="news-date">22.05.2026</span>
+                            <span class="news-tag category-edu">Навчання</span>
+                        </div>
+                        <h3>Атестація студентів 1-го курсу</h3>
+                        <p>Підбито підсумки другої модульної атестації першокурсників факультету. Зведені списки доступні у кураторів груп.</p>
+                    </div>
+                </div>
+
+                <div class="news-card filter-science">
+                    <div class="news-content">
+                        <div class="news-meta">
+                            <span class="news-date">18.05.2026</span>
+                            <span class="news-tag category-science">Наука</span>
+                        </div>
+                        <h3>Конкурс студентських наукових робіт</h3>
+                        <p>Запрошуємо взяти участь у щорічній Всеукраїнській конференції Полтавської політехніки. Подача тез триває.</p>
+                    </div>
+                </div>
+
+                <div class="news-card filter-info">
+                    <div class="news-content">
+                        <div class="news-meta">
+                            <span class="news-date">12.05.2026</span>
+                            <span class="news-tag category-info">Важливо</span>
+                        </div>
+                        <h3>Правила ліквідації заборгованостей</h3>
+                        <p>Нагадуємо про кінцеві терміни отримання та здачі додаткових відомостей (талонів) для успішного допуску до сесії.</p>
+                    </div>
+                </div>
+
+                <div class="news-card filter-stud">
+                    <div class="news-content">
+                        <div class="news-meta">
+                            <span class="news-date">05.05.2026</span>
+                            <span class="news-tag category-stud">Студлайф</span>
+                        </div>
+                        <h3>Зустріч з деканом факультету</h3>
+                        <p>У четвер в актовій залі відбудеться відкритий діалог зі студентами щодо покращення умов проживання в гуртожитках.</p>
+                    </div>
+                </div>
+
+                <div class="news-card filter-info">
+                    <div class="news-content">
+                        <div class="news-meta">
+                            <span class="news-date">28.04.2026</span>
+                            <span class="news-tag category-info">Важливо</span>
+                        </div>
+                        <h3>Військовий облік для першокурсників</h3>
+                        <p>Студентам нового набору терміново з'явитися до військово-мобілізаційного відділу університету для звірки даних.</p>
+                    </div>
+                </div>
+
+                <div class="news-card filter-stud">
+                    <div class="news-content">
+                        <div class="news-content">
+                        <div class="news-meta">
+                            <span class="news-date">20.04.2026</span>
+                            <span class="news-tag category-stud">Студлайф</span>
+                        </div>
+                        <h3>Вакансії та стажування для випускників</h3>
+                        <p>Провідні ІТ-компанії Полтавщини пропонують літні стажування з можливістю подальшого працевлаштування.</p>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <div class="container">
+            <p>© 2026 Інформаційний портал навчальної частини. Всі права захищено.</p>
+        </div>
+    </footer>
+
+    <script src="slider.js"></script>
+    <script src="news_filter.js"></script>
+    <script src="menu.js"></script>
+</body>
+</html>

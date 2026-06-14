@@ -1,0 +1,519 @@
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    font-family: 'Montserrat', sans-serif;
+}
+
+body {
+    background-color: #f4f6f9;
+    color: #333;
+    line-height: 1.6;
+}
+
+.container {
+    width: 90%;
+    max-width: 1200px;
+    margin: 0 auto;
+    gap: 12px;
+}
+
+header {
+    background-color: #1a365d;
+    color: #fff;
+    padding: 20px 0;
+    border-bottom: 4px solid #dd6b20;
+}
+
+header .container {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+}
+
+.logo-area {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+
+.logo-placeholder {
+    width: 60px;
+    height: 60px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: bold;
+    font-size: 24px;
+
+    background-image: url('images/logo/Nupp-logo.webp');
+    background-size: 100% 100%;
+}
+
+nav ul {
+    display: flex;
+    list-style: none;
+    gap: 20px;
+}
+
+nav a {
+    color: #fff;
+    text-decoration: none;
+    font-weight: 600;
+    transition: color 0.3s;
+}
+
+/* --- СТИЛІ ДЛЯ ВИСУВНОГО БОКОВОГО МЕНЮ (МЕНШЕ 768px) --- */
+@media (max-width: 768px) {
+    /* Іконка гамбургера */
+    .menu-toggle {
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+        width: 30px;
+        height: 21px;
+        background: transparent;
+        border: none;
+        cursor: pointer;
+        z-index: 100;
+    }
+
+    .menu-toggle span {
+        display: block;
+        width: 100%;
+        height: 3px;
+        background-color: #fff;
+        border-radius: 2px;
+        transition: all 0.3s ease;
+    }
+
+
+    /* Бокова панель меню */
+    nav {
+        position: fixed;
+        top: 0;
+        right: -280px; /* Ховаємо меню за правий край екрана (ширина меню 280px) */
+        width: 280px;
+        height: 100vh; /* На всю висоту екрана телефону */
+        background-color: #1a365d; /* Фірмовий темно-синій колір */
+        z-index: 1000; /* Меню має бути поверх усього контенту */
+        padding: 60px 20px 20px 20px;
+        box-shadow: -5px 0 15px rgba(0,0,0,0.2);
+        transition: transform 0.4s cubic-bezier(0.4, 0, 0.2, 1); /* Плавне висування */
+        display: block !important;
+        overflow: scroll;
+    }
+
+    /* Клас, який активує висування меню */
+    nav.open {
+        transform: translateX(-280px); /* Зсуваємо меню вліво, роблячи його видимим */
+    }
+
+    /* Вертикальний список лінків */
+    nav ul {
+        flex-direction: column;
+        gap: 10px !important;
+        width: 100%;
+    }
+
+    nav ul li {
+        width: 100%;
+    }
+
+    nav a {
+        display: block;
+        padding: 12px 15px;
+        color: #fff;
+        font-size: 18px;
+        border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+        text-align: left;
+        border-radius: 4px;
+        transition: background 0.2s;
+    }
+
+    nav a:hover {
+        background-color: rgba(255, 255, 255, 0.1);
+    }
+
+    /* Кнопка-хрестик для закриття */
+    .menu-close {
+        position: absolute;
+        top: 15px;
+        right: 20px;
+        background: transparent;
+        border: none;
+        color: #fff;
+        font-size: 35px;
+        cursor: pointer;
+        line-height: 1;
+    }
+
+    /* Темний фон-підкладка */
+    .menu-overlay {
+        display: none;
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100vw;
+        height: 100vh;
+        background-color: rgba(0, 0, 0, 0.5); /* 50% затемнення сайту */
+        z-index: 999; /* Між контентом сайту і боковим меню */
+        backdrop-filter: blur(2px); /* Легке розмиття фону для стилю */
+    }
+
+    .menu-overlay.active {
+        display: block;
+    }
+}
+
+/* На десктопах ховаємо кнопки мобільного меню */
+@media (min-width: 769px) {
+    .menu-toggle, .menu-close, .menu-overlay {
+        display: none !important;
+    }
+    nav {
+        position: static;
+        width: auto;
+        height: auto;
+        background: transparent;
+        box-shadow: none;
+        padding: 0;
+        display: block !important;
+    }
+}
+
+a:hover {
+  color: orange;  
+}
+
+.slider-wrapper {
+    position: relative;
+    max-width: 100%;
+    height: 400px;
+    margin: 20px 0;
+    overflow: hidden;
+    border-radius: 8px;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+}
+
+.slides {
+    display: flex;
+    width: 300%;
+    height: 100%;
+    transition: transform 0.5s ease-in-out;
+}
+
+.slide {
+    width: 100%;
+    height: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: white;
+    font-size: 28px;
+    font-weight: bold;
+    text-align: center;
+    text-shadow: 2px 2px 4px rgba(0,0,0,0.6);
+    background-size: cover;
+    background-position: center;
+}
+
+.slide1 { background-color: #2b6cb0; }
+.slide2 { background-color: #2c5282; }
+.slide3 { background-color: #4a5568; }
+
+.slider-btn {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    background-color: rgba(0,0,0,0.5);
+    color: white;
+    border: none;
+    padding: 15px;
+    cursor: pointer;
+    font-size: 18px;
+    border-radius: 50%;
+    z-index: 10;
+}
+
+#prevBtn { left: 10px; }
+#nextBtn { right: 10px; }
+
+.page-section {
+    padding: 40px 0;
+}
+
+.section-title {
+    font-size: 32px;
+    color: #1a365d;
+    margin-bottom: 25px;
+    text-align: center;
+    position: relative;
+}
+
+.section-title::after {
+    content: '';
+    display: block;
+    width: 50px;
+    height: 4px;
+    background-color: #dd6b20;
+    margin: 10px auto 0;
+}
+
+.news-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 25px;
+}
+
+.news-card {
+    background: white;
+    border-radius: 8px;
+    overflow: hidden;
+    box-shadow: 0 4px 6px rgba(0,0,0,0.05);
+    transition: transform 0.3s, box-shadow 0.3s;
+}
+
+.news-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 8px 15px rgba(0,0,0,0.1);
+}
+
+.news-content {
+    padding: 20px;
+}
+
+.news-date {
+    font-size: 12px;
+    color: #dd6b20;
+    font-weight: bold;
+    margin-bottom: 8px;
+}
+
+.news-card h3 {
+    font-size: 18px;
+    margin-bottom: 10px;
+    color: #2d3748;
+}
+
+.gallery-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 15px;
+}
+
+.gallery-item {
+    aspect-ratio: 4/3;
+    background-color: #cbd5e0;
+    color: rgb(46, 46, 46);
+    font-weight: bold;
+    text-align: center;
+    border-radius: 6;
+
+    box-shadow: 0 10px 14px rgba(0, 0, 0, 0.246);
+    background-size: 150% 150%;
+    background-position: center;
+    transition: all .3s ease-in-out;
+}
+
+.gallery-item:hover {
+    background-size: 180% 180%;
+}
+
+#korpus {
+    background-image: url('images/gallery/panorama-nupp.jpg');
+}
+
+#comp {
+    background-image: url('images/gallery/comp.jpg');
+}
+
+#studrada {
+    background-image: url('images/gallery/main.webp');
+} 
+
+#about {
+    display: flex;
+    justify-content: center;
+    text-align: center;
+}
+
+#about h1 {
+    width: 300px;
+    border-bottom: 4px solid gold;
+} 
+
+/* ABOUT.html */
+/* --- СТИЛІ ДЛЯ СТОРІНКИ ABOUT --- */
+.about-content p {
+    margin-bottom: 15px;
+    font-size: 16px;
+    text-align: justify;
+}
+
+.about-content h3 {
+    color: #1a365d;
+    margin: 30px 0 15px 0;
+    font-size: 22px;
+}
+
+/* Списки */
+.functions-list {
+    margin-left: 20px;
+    margin-bottom: 30px;
+}
+
+.functions-list li {
+    margin-bottom: 8px;
+    position: relative;
+    list-style-type: square;
+}
+
+/* Стилізація таблиці графіку */
+.schedule-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 15px;
+    background-color: #fff;
+    box-shadow: 0 4px 6px rgba(0,0,0,0.05);
+    border-radius: 8px;
+    overflow: hidden;
+}
+
+.schedule-table th, .schedule-table td {
+    padding: 12px 15px;
+    text-align: left;
+    border-bottom: 1px solid #e2e8f0;
+}
+
+.schedule-table th {
+    background-color: #1a365d;
+    color: #fff;
+    font-weight: 600;
+}
+
+.schedule-table tbody tr:hover {
+    background-color: #f7fafc;
+}
+
+.weekend-row {
+    background-color: #fed7d7;
+    color: #c53030;
+    font-weight: 600;
+    text-align: center;
+}
+
+.weekend-row td {
+    text-align: center;
+}
+
+/* Адаптивність таблиці для телефонів */
+@media (max-width: 600px) {
+    .schedule-table th, .schedule-table td {
+        padding: 8px 10px;
+        font-size: 13px;
+    }
+}
+
+/* --- КРАСИВИЙ ЕФЕКТ ДЛЯ ГАЛЕРЕЇ --- */
+.gallery-item {
+    position: relative;
+    overflow: hidden; /* Щоб оверлей не виходив за межі заокруглених кутів */
+    display: block;   /* Змінюємо з flex на block для правильного позиціонування */
+}
+
+.gallery-overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.4); /* Темна плашка поверх фото для читабельності тексту */
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: background 0.3s ease-in-out;
+}
+
+.gallery-overlay span {
+    color: #ffffff;
+    font-size: 20px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    text-shadow: 1px 1px 3px rgba(0, 0, 0, 0.8);
+}
+
+/* Ефект при наведенні мишки: плашка стає трохи світлішою, а картинка (завдяки твоєму коду) збільшується */
+.gallery-item:hover .gallery-overlay {
+    background: rgba(0, 0, 0, 0.2);
+}
+
+/* --- СТИЛІ ДЛЯ СТОРІНКИ НОВИН --- */
+.news-meta {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 12px;
+}
+
+/* Загальний стиль для тегів */
+.news-tag {
+    font-size: 11px;
+    padding: 3px 8px;
+    border-radius: 4px;
+    font-weight: 600;
+    text-transform: uppercase;
+}
+
+/* Кольори категорій */
+.category-edu {
+    background-color: #ebf8ff;
+    color: #2b6cb0;
+}
+
+.category-info {
+    background-color: #fff5f5;
+    color: #c53030;
+}
+
+.category-science {
+    background-color: #f0fff4;
+    color: #22543d;
+}
+
+.category-stud {
+    background-color: #faf5ff;
+    color: #6b46c1;
+}
+
+/* --- СТИЛІ ДЛЯ КНОПОК-ФІЛЬТРІВ НОВИН --- */
+.news-filter-buttons {
+    display: flex;
+    justify-content: center;
+    gap: 12px;
+    margin-bottom: 30px;
+    flex-wrap: wrap;
+}
+
+.filter-btn {
+    background-color: #fff;
+    color: #1a365d;
+    border: 2px solid #1a365d;
+    padding: 8px 18px;
+    font-size: 14px;
+    font-weight: 600;
+    border-radius: 20px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.filter-btn:hover, .filter-btn.active {
+    background-color: #1a365d;
+    color: #fff;
+    box-shadow: 0 4px 6px rgba(26, 54, 93, 0.2);
+}
+

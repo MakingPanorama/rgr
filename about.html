@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Про навчальну частину | Інформационный портал</title>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700&display=swap" rel="stylesheet">
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <header>
+        <div class="container">
+            <div class="logo-area">
+                <div class="logo-placeholder"></div>
+                <div>
+                    <h1 style="color: gold;">НАЦІОНАЛЬНИЙ УНІВЕРСИТЕТ</h1>
+                    <h2>Полтавська політехніка Юрія Кондратюка</h2>
+                    <small>Факультет комп'ютерних технологій</small>
+                </div>
+            </div>
+            
+            <button class="menu-toggle" id="menuToggle" aria-label="Відкрити меню">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+
+            <div class="menu-overlay" id="menuOverlay"></div>
+            
+            <nav id="navMenu">
+                <button class="menu-close" id="menuClose">&times;</button>
+                <ul>
+                    <li><a href="index.html">Головна</a></li>
+                    <li><a href="about.html">Про сайт</a></li>
+                    <li><a href="gallery.html">Галерея</a></li>
+                    <li><a href="news.html">Новини</a></li>
+                    <li><a href="contacts.html">Контакти</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <main class="container">
+        <section class="page-section">
+            <h2 class="section-title">Про навчальну частину</h2>
+            
+            <div class="about-content">
+                <p><strong>Навчальна частина факультету комп'ютерних технологій</strong> Національного університету «Полтавська політехніка Юрія Кондратюка» є провідним структурним підрозділом, який здійснює планування, організацію та контроль освітнього процесу на факультеті.</p>
+                
+                <p>Головна мета цього порталу — забезпечення оперативної інформаційної взаємодії між адміністрацією факультету, викладачами та студентами. Тут ви завжди можете знайти актуальні новини, оголошення про організацію навчання та швидкі контакти для вирішення навчальних питань.</p>
+                
+                <h3>ℹ️ Основні завдання та функції підрозділу:</h3>
+                
+                <ul class="functions-list">
+                    <li>Координація та контроль виконання навчальних планів і програм підготовки фахівців.</li>
+                    <li>Складання та оперативне коригування розкладу навчальних занять, заліків та екзаменаційних сесій.</li>
+                    <li>Облік рушійного контингенту студентів (оформлення наказів на зарахування, відрахування, поновлення чи переведення).</li>
+                    <li>Контроль за ліквідацією студентами академічних заборгованостей (оформлення та видача додаткових відомостей/талонів).</li>
+                    <li>Підготовка та видача довідок про навчання (для соціальних служб, ТЦК та СП, за місцем вимоги).</li>
+                </ul>
+
+                <h3>📅 Графік роботи та прийому студентів</h3>
+                <p style="margin-bottom: 15px;">Зверніть увагу на регламент роботи навчального відділу для своєчасного подання документів та отримання довідок:</p>
+                
+                <table class="schedule-table">
+                    <thead>
+                        <tr>
+                            <th>Дні тижня</th>
+                            <th>Робітничі години</th>
+                            <th>Години прийому студентів</th>
+                            <th>Перерва на обід</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>Понеділок — Четвер</td>
+                            <td>08:00 – 16:45</td>
+                            <td>10:00 – 13:00, 14:00 – 16:00</td>
+                            <td>13:00 – 13:45</td>
+                        </tr>
+                        <tr>
+                            <td>П'ятниця</td>
+                            <td>08:00 – 15:30</td>
+                            <td>10:00 – 13:00</td>
+                            <td>13:00 – 13:45</td>
+                        </tr>
+                        <tr class="weekend-row">
+                            <td>Субота — Неділя</td>
+                            <td colspan="3">Вихідні дні</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <div class="container">
+            <p>© 2026 Інформаційний портал навчальної частини. Всі права захищено.</p>
+        </div>
+    </footer>
+
+    <script src="menu.js"></script>
+</body>
+</html>

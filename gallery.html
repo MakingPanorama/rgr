@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Галерея | Інформаційний портал</title>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700&display=swap" rel="stylesheet">
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <header>
+        <div class="container">
+            <div class="logo-area">
+                <div class="logo-placeholder"></div>
+                <div>
+                    <h1 style="color: gold;">НАЦІОНАЛЬНИЙ УНІВЕРСИТЕТ</h1>
+                    <h2>Полтавська політехніка Юрія Кондратюка</h2>
+                    <small>Факультет комп'ютерних технологій</small>
+                </div>
+            </div>
+            
+            <button class="menu-toggle" id="menuToggle" aria-label="Відкрити меню">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+
+            <div class="menu-overlay" id="menuOverlay"></div>
+            
+            <nav id="navMenu">
+                <button class="menu-close" id="menuClose">&times;</button>
+                <ul>
+                    <li><a href="index.html">Головна</a></li>
+                    <li><a href="about.html">Про сайт</a></li>
+                    <li><a href="gallery.html">Галерея</a></li>
+                    <li><a href="news.html">Новини</a></li>
+                    <li><a href="contacts.html">Контакти</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <main class="container">
+        <section class="page-section">
+            <h2 class="section-title">Галерея картинок</h2>
+            <p style="text-align: center; max-width: 800px; margin: -10px auto 30px auto; color: #4a5568;">
+                Візуальне життя нашого факультету та університету. Перегляньте фотографії сучасних комп'ютерних класів, навчальних корпусів та просторів для студентського самоврядування.
+            </p>
+
+            <div class="gallery-grid">
+                
+                <div class="gallery-item" id="korpus">
+                    <div class="gallery-overlay">
+                        <span>Фото "Ц" корпусу</span>
+                    </div>
+                </div>
+
+                <div class="gallery-item" id="comp">
+                    <div class="gallery-overlay">
+                        <span>Комп'ютерний клас</span>
+                    </div>
+                </div>
+
+                <div class="gallery-item" id="studrada">
+                    <div class="gallery-overlay">
+                        <span>Студентська рада</span>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <div class="container">
+            <p>© 2026 Інформаційний портал навчальної частини. Всі права захищено.</p>
+        </div>
+    </footer>
+    <script src="menu.js"></script>
+</body>
+</html>
